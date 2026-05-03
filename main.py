@@ -1,0 +1,32 @@
+import argparse
+import llm
+import json
+
+def main():
+    parser = argparse.ArgumentParser(
+        description='Read a file and summarize its contents.')
+    parser.add_argument(
+        'file', type=str, help='The path to the file to be summarized.')
+    args = parser.parse_args()
+    file_path = args.file
+    try:
+        with open(file_path, 'r') as file:
+            content = file.read()
+            if not content:
+                print(f"Error: The file '{file_path}' is empty.")
+                return
+            # Here you would add your summarization logic
+            summary = llm.summarize(content)
+            if summary is None:
+                print("Error: Failed to summarize the content.")
+                return
+            else:
+              llm.write_json_to_file(summary, 'summary.json')
+    except FileNotFoundError:
+        print(f"Error: The file '{file_path}' was not found.")
+    except Exception as e:
+        print(f"An error occurred: {e}")
+
+
+if __name__ == "__main__":
+    main()
