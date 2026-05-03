@@ -2,6 +2,7 @@ import argparse
 import llm
 import json
 
+
 def main():
     parser = argparse.ArgumentParser(
         description='Read a file and summarize its contents.')
@@ -21,7 +22,9 @@ def main():
                 print("Error: Failed to summarize the content.")
                 return
             else:
-              llm.write_json_to_file(summary, 'summary.json')
+                with open('summary.json', 'w') as output_file:
+                    json.dump(summary, output_file, indent=4)
+                print("Summary successfully written to 'summary.json'.")
     except FileNotFoundError:
         print(f"Error: The file '{file_path}' was not found.")
     except Exception as e:
