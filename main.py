@@ -1,7 +1,7 @@
 import argparse
 import llm
 import json
-
+import validator
 
 def main():
     parser = argparse.ArgumentParser(
@@ -22,6 +22,10 @@ def main():
                 print("Error: Failed to summarize the content.")
                 return
             else:
+                is_valid, message = validator.validate_response_content(summary)
+                if not is_valid:
+                    print(f"Error: {message}")
+                    return
                 with open('summary.json', 'w') as output_file:
                     json.dump(summary, output_file, indent=4)
                 print("Summary successfully written to 'summary.json'.")

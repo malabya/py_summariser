@@ -2,14 +2,12 @@ from dotenv import load_dotenv
 import os
 import json
 from openai import OpenAI
-import validator
 
 load_dotenv()
 
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
 def summarize(input):
-    client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
-
     try:
         response = client.chat.completions.create(
             model=os.getenv("OPENAI_MODEL"),
@@ -23,12 +21,9 @@ def summarize(input):
             ]
         )
     except Exception as e:
-        print(
-            f"An error occurred while communicating with the OpenAI API: {e}")
-        return None
+        return (None, f"Error during API call: {e}")
 
-    data = json.loads(response.choices[0].message.content)
-    if not validator.validate_json(data):
-        print("Error: The JSON data returned from the API is invalid.")
-        return None
-    return data
+    try:
+        return json.loads(response.choices[0].message.content)
+    except json.JSONDecodeError as e:
+        return (None, f"Error decoding JSON response: {e}")
