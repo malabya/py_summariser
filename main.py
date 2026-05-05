@@ -17,9 +17,9 @@ def main():
                 print(f"Error: The file '{file_path}' is empty.")
                 return
             # Here you would add your summarization logic
-            summary = llm.summarize(content)
-            if summary is None:
-                print("Error: Failed to summarize the content.")
+            summary, error = llm.summarize(content)
+            if error:
+                print(f"Error: {error}")
                 return
             else:
                 is_valid, message = validator.validate_response_content(summary)

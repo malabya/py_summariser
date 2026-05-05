@@ -24,6 +24,6 @@ def summarize(input):
         return (None, f"Error during API call: {e}")
 
     try:
-        return json.loads(response.choices[0].message.content)
+        return (json.loads(response.choices[0].message.content), None)
     except json.JSONDecodeError as e:
         return (None, f"Error decoding JSON response: {e}")
